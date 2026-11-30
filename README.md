@@ -45,7 +45,6 @@ docker run -d --name rss-bridge --restart unless-stopped -e TZ=Asia/Shanghai rss
 - 上游：https://github.com/RSS-Bridge/rss-bridge
 - 镜像：https://hub.docker.com/r/rssbridge/rss-bridge
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
