@@ -1,10 +1,10 @@
 # RSS-Bridge for TerraMaster TOS
 
-RSS-Bridge  是面向 TerraMaster TOS 的应用说明与部署文档。
+RSS-Bridge 是面向 TerraMaster TOS 的 RSS、Atom 和 JSON feed 生成服务说明。
 
 ## 应用简介
 
-RSS-Bridge 是一个可在自有 NAS 上运行的容器应用。
+RSS-Bridge 可将不提供订阅源的网站转换为 RSS、Atom 或 JSON feed。
 
 - 上游项目：https://github.com/RSS-Bridge/rss-bridge
 - Docker 镜像：rssbridge/rss-bridge:sha-8329dc6
@@ -22,14 +22,14 @@ RSS-Bridge 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name rss-bridge --restart unless-stopped -e TZ=Asia/Shanghai rssbridge/rss-bridge:sha-8329dc6
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Web 界面映射到 NAS 宿主端口 `10622`（容器端口 `80`）。自定义配置和 bridges 放在 `./config`，容器内对应 `/config`。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- 自定义配置目录为 `./config`，升级和重启时保留。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
